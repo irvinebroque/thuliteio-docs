@@ -5,7 +5,7 @@ summary: "Deploy Thulite to Azure Static Web Apps from GitHub using the VS Code 
 date: 2026-03-24T08:10:51+01:00
 lastmod: 2026-05-28T11:19:41+02:00
 draft: false
-weight: 286
+weight: 287
 params:
   toc: true
   seo:

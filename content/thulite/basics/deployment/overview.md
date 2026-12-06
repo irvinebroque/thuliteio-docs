@@ -22,24 +22,25 @@ Choose a hosting platform below to deploy your Thulite site with step-by-step in
 
 {{< card-grid >}}
 {{< link-card src="svgs/aws.svg" title="AWS Amplify" href="/thulite/basics/deployment/aws-amplify/" >}}
+{{< link-card src="svgs/simple-icons/cloudflareworkers.svg" title="Cloudflare Workers" href="/thulite/basics/deployment/cloudflare-workers/" >}}
+{{< /card-grid >}}
+
+{{< card-grid >}}
 {{< link-card src="svgs/simple-icons/cloudflarepages.svg" title="Cloudflare Pages" href="/thulite/basics/deployment/cloudflare-pages/" >}}
-{{< /card-grid >}}
-
-{{< card-grid >}}
 {{< link-card src="svgs/simple-icons/github.svg" title="GitHub Pages" href="/thulite/basics/deployment/github-pages/" >}}
+{{< /card-grid >}}
+
+{{< card-grid >}}
 {{< link-card src="svgs/simple-icons/gitlab.svg" title="GitLab Pages" href="/thulite/basics/deployment/gitlab-pages/" >}}
-{{< /card-grid >}}
-
-{{< card-grid >}}
 {{< link-card src="svgs/simple-iconsfirebase.svg" title="Google Firebase" href="/thulite/basics/deployment/google-firebase/" >}}
+{{< /card-grid >}}
+
+{{< card-grid >}}
 {{< link-card src="svgs/microsoft.svg" title="Microsoft Azure" href="/thulite/basics/deployment/microsoft-azure/" >}}
-{{< /card-grid >}}
-
-{{< card-grid >}}
 {{< link-card src="svgs/simple-icons/netlify.svg" title="Netlify" href="/thulite/basics/deployment/netlify/" >}}
-{{< link-card src="svgs/simple-icons/render.svg" title="Render" href="/thulite/basics/deployment/render/" >}}
 {{< /card-grid >}}
 
 {{< card-grid >}}
-{{< link-card src="svgs/simple-icons/vercel.svg" title="Vercel" href="/thulite/basics/deployment/vercel/" class="w-50" >}}
+{{< link-card src="svgs/simple-icons/render.svg" title="Render" href="/thulite/basics/deployment/render/" >}}
+{{< link-card src="svgs/simple-icons/vercel.svg" title="Vercel" href="/thulite/basics/deployment/vercel/" >}}
 {{< /card-grid >}}
