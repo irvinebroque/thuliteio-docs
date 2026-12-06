@@ -5,7 +5,7 @@ summary: "Host a Thulite site on GitHub Pages with a GitHub Actions workflow tha
 date: 2026-03-24T08:10:51+01:00
 lastmod: 2026-05-28T11:19:41+02:00
 draft: false
-weight: 283
+weight: 284
 params:
   toc: true
   seo:
