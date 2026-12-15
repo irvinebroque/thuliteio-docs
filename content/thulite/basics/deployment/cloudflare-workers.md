@@ -1,9 +1,9 @@
 ---
 title: "Cloudflare Workers"
-description: "Deploy Thulite to Cloudflare Workers using the cf CLI or Git-connected Workers Builds, with automatic configuration, custom 404 handling, and local preview."
-summary: "Deploy Thulite to Cloudflare Workers using the cf CLI or Git-connected Workers Builds, with automatic configuration, custom 404 handling, and local preview."
+description: "Deploy Thulite to Cloudflare Workers using the cf CLI or Git-connected Workers Builds, with custom 404 handling and local preview."
+summary: "Deploy Thulite to Cloudflare Workers using the cf CLI or Git-connected Workers Builds, with custom 404 handling and local preview."
 date: 2026-12-06T00:00:00+00:00
-lastmod: 2026-12-06T00:00:00+00:00
+lastmod: 2026-12-15T00:00:00+00:00
 draft: false
 weight: 282
 params:
@@ -22,7 +22,7 @@ Deploy your Thulite site to [Cloudflare Workers](https://developers.cloudflare.c
 To get started, you need:
 
 - A Cloudflare account. If you do not already have one, you can create a free account during setup.
-- Node.js LTS (already required by Thulite).
+- The latest patch of a Node.js LTS release supported by Thulite.
 
 ## Deploy with the `cf` CLI
 
@@ -36,27 +36,27 @@ Install the [`cf` CLI](https://developers.cloudflare.com/cf/):
 {{< tab "npm" >}}
 
 ```bash
-npm install --global cf
+npm install --global cf@latest
 ```
 
 {{< /tab >}}
 {{< tab "pnpm" >}}
 
 ```bash
-pnpm add --global cf
+pnpm add --global cf@latest
 ```
 
 {{< /tab >}}
-{{< tab "Yarn" >}}
+{{< tab "Yarn Classic" >}}
 
 ```bash
-yarn global add cf
+yarn global add cf@latest
 ```
 
 {{< /tab >}}
 {{< /tabs >}}
 
-You can also run `cf` without a global install using `npx cf`.
+You can also run `cf` without a global install using `npx cf@latest`.
 {{< /step >}}
 {{< step >}}
 Sign in to your Cloudflare account:
@@ -95,22 +95,13 @@ yarn run build
 
 {{< /step >}}
 {{< step >}}
-Initialize automatic configuration or deploy the `./public` directory directly:
+Deploy the built `./public` directory directly. No configuration file is required:
 
-- **Auto-configure your project:** Run `cf init .` to detect your built `./public` directory, install `cf` as a dev dependency, generate [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/), and add a `deploy` script to `package.json`:
+```bash
+cf deploy ./public
+```
 
-  ```bash
-  cf init .
-  cf deploy
-  ```
-
-- **Deploy `./public` directly:** Skip configuration files and publish your built output directory in one command:
-
-  ```bash
-  cf deploy ./public
-  ```
-
-  When `cloudflare.config.ts` exists in your project, `cf deploy ./public` also applies its Worker settings (such as the Worker name and `assets` options).
+When [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) exists in your project, `cf deploy ./public` also applies its Worker settings (such as the Worker name and `assets` options).
 
 {{< /step >}}
 {{< /steps >}}
@@ -129,7 +120,7 @@ Add `.cloudflare/` to your `.gitignore` file so local build output and generated
 
 ### Custom 404 pages and `cloudflare.config.ts`
 
-If your Thulite site includes a `public/404.html` page, configure `assets.notFoundHandling` to `"404-page"` in `cloudflare.config.ts` so unmatched requests return your custom 404 page with an HTTP `404` status (install `cf` as a dev dependency with `npm install --save-dev cf` if you did not run `cf init .`).
+If your Thulite site includes a `public/404.html` page, configure `worker.assets.notFoundHandling` to `"404-page"` in `cloudflare.config.ts` so unmatched requests return your custom 404 page with an HTTP `404` status (install `cf` as a dev dependency with `npm install --save-dev cf@latest` to resolve `cf/config`).
 
 ```ts {title="cloudflare.config.ts"}
 import { defineConfig } from "cf/config";
@@ -149,17 +140,20 @@ export default defineConfig({
 ```
 
 {{< callout context="note" icon="bulb" >}}
-- If your Thulite project lists `vite` in `devDependencies` (for `vite preview --outDir public`), `cf init .` may detect Vite and default `notFoundHandling` to `"single-page-application"`. Update it to `"404-page"` for Hugo/Thulite static sites.
+- If your Thulite project lists `vite` in `devDependencies` (for `vite preview --outDir public`), `cf init .` may detect Vite and default `notFoundHandling` to `"single-page-application"`. Use `cf deploy ./public` to deploy Hugo’s output rather than a Vite build, and change the setting to `"404-page"`.
 - Set `"type": "module"` in `package.json` to avoid Node.js module-type warnings when loading `cloudflare.config.ts`.
-- `cloudflare.config.ts` controls runtime asset behavior rather than setting an `assets.directory` path — static files come from `cf init .` or passing `./public` to `cf deploy ./public`.
+- `cloudflare.config.ts` controls runtime asset behavior rather than setting an `assets.directory` path — pass the output directory to `cf deploy ./public`.
 {{< /callout >}}
 
-### Preview locally with `cf dev`
+### Preview locally
 
-After running `npm run build` and `cf init .`, you can test your built site locally in the Workers runtime (including `404.html` routing):
+Use Thulite’s development server to preview the site. To check the built assets without uploading them, stop the server, run `npm run build`, then use `--dry-run`:
 
 ```bash
-cf dev
+npm run dev
+# After stopping the preview server:
+npm run build
+cf deploy ./public --dry-run
 ```
 
 ## Deploy with Git (Workers Builds)
@@ -180,8 +174,8 @@ Select **GitHub** or **GitLab**, authorize your Git account if prompted, and cho
 Configure your build settings:
 
 - **Build command:** `npm run build`
-- **Deploy command:** `npx cf deploy ./public` (or `npx cf deploy` if you committed configuration from `cf init .`)
-- **Preview command** *(optional)*: `npx cf previews deploy ./public`
+- **Deploy command:** `npx cf@latest deploy ./public`
+- **Preview command** *(optional)*: `npx cf@latest previews deploy ./public`
 
 {{< /step >}}
 {{< step >}}
